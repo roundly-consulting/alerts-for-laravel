@@ -1,0 +1,495 @@
+{
+    "alert_silences": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": true
+            },
+            {
+                "name": "key",
+                "type": "varchar",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "notifiable_type",
+                "type": "varchar",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "notifiable_id",
+                "type": "integer",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "reason",
+                "type": "varchar",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "starts_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "ends_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "created_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "updated_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "identity_hash",
+                "type": "varchar",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            }
+        ],
+        "indexes": [
+            {
+                "name": "alert_silences_identity_hash_unique",
+                "columns": [
+                    "identity_hash"
+                ],
+                "unique": true,
+                "primary": false
+            },
+            {
+                "name": "alert_silences_key_index",
+                "columns": [
+                    "key"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "alert_silences_notifiable_type_notifiable_id_index",
+                "columns": [
+                    "notifiable_type",
+                    "notifiable_id"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "primary",
+                "columns": [
+                    "id"
+                ],
+                "unique": true,
+                "primary": true
+            }
+        ],
+        "foreign_keys": []
+    },
+    "alerts": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": true
+            },
+            {
+                "name": "notifiable_type",
+                "type": "varchar",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "notifiable_id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "health_check_id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "status",
+                "type": "varchar",
+                "nullable": false,
+                "default": "'failed'",
+                "auto_increment": false
+            },
+            {
+                "name": "escalation_level",
+                "type": "integer",
+                "nullable": false,
+                "default": "'0'",
+                "auto_increment": false
+            },
+            {
+                "name": "message",
+                "type": "text",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "meta",
+                "type": "text",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "triggered_at",
+                "type": "datetime",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "recovered_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "open_slot",
+                "type": "integer",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "created_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "updated_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "deleted_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            }
+        ],
+        "indexes": [
+            {
+                "name": "alerts_notifiable_health_check_index",
+                "columns": [
+                    "notifiable_type",
+                    "notifiable_id",
+                    "health_check_id"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "alerts_notifiable_type_notifiable_id_index",
+                "columns": [
+                    "notifiable_type",
+                    "notifiable_id"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "alerts_one_open_per_health_check",
+                "columns": [
+                    "health_check_id",
+                    "open_slot"
+                ],
+                "unique": true,
+                "primary": false
+            },
+            {
+                "name": "primary",
+                "columns": [
+                    "id"
+                ],
+                "unique": true,
+                "primary": true
+            }
+        ],
+        "foreign_keys": [
+            {
+                "columns": [
+                    "health_check_id"
+                ],
+                "foreign_table": "health_checks",
+                "foreign_columns": [
+                    "id"
+                ],
+                "on_update": "no action",
+                "on_delete": "cascade"
+            }
+        ]
+    },
+    "health_check_runs": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": true
+            },
+            {
+                "name": "health_check_id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "status",
+                "type": "varchar",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "duration_ms",
+                "type": "integer",
+                "nullable": false,
+                "default": "'0'",
+                "auto_increment": false
+            },
+            {
+                "name": "message",
+                "type": "text",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "meta",
+                "type": "text",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "ran_at",
+                "type": "datetime",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            }
+        ],
+        "indexes": [
+            {
+                "name": "health_check_runs_health_check_id_ran_at_index",
+                "columns": [
+                    "health_check_id",
+                    "ran_at"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "health_check_runs_ran_at_index",
+                "columns": [
+                    "ran_at"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "primary",
+                "columns": [
+                    "id"
+                ],
+                "unique": true,
+                "primary": true
+            }
+        ],
+        "foreign_keys": [
+            {
+                "columns": [
+                    "health_check_id"
+                ],
+                "foreign_table": "health_checks",
+                "foreign_columns": [
+                    "id"
+                ],
+                "on_update": "no action",
+                "on_delete": "cascade"
+            }
+        ]
+    },
+    "health_checks": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": true
+            },
+            {
+                "name": "notifiable_type",
+                "type": "varchar",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "notifiable_id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "health_check",
+                "type": "varchar",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "frequency",
+                "type": "varchar",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "max_attempts",
+                "type": "integer",
+                "nullable": false,
+                "default": "'1'",
+                "auto_increment": false
+            },
+            {
+                "name": "decay_minutes",
+                "type": "integer",
+                "nullable": false,
+                "default": "'1'",
+                "auto_increment": false
+            },
+            {
+                "name": "consecutive_failures",
+                "type": "integer",
+                "nullable": false,
+                "default": "'0'",
+                "auto_increment": false
+            },
+            {
+                "name": "consecutive_successes",
+                "type": "integer",
+                "nullable": false,
+                "default": "'0'",
+                "auto_increment": false
+            },
+            {
+                "name": "tags",
+                "type": "text",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "meta",
+                "type": "text",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "created_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "updated_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "deleted_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "identity_hash",
+                "type": "varchar",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            }
+        ],
+        "indexes": [
+            {
+                "name": "health_checks_identity_hash_unique",
+                "columns": [
+                    "identity_hash"
+                ],
+                "unique": true,
+                "primary": false
+            },
+            {
+                "name": "health_checks_notifiable_type_notifiable_id_index",
+                "columns": [
+                    "notifiable_type",
+                    "notifiable_id"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "primary",
+                "columns": [
+                    "id"
+                ],
+                "unique": true,
+                "primary": true
+            }
+        ],
+        "foreign_keys": []
+    }
+}

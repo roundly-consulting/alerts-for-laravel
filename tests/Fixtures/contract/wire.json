@@ -1,0 +1,222 @@
+{
+    "report": {
+        "status": "failed",
+        "checks": [
+            {
+                "key": "disk",
+                "name": "Disk space",
+                "status": "ok",
+                "last_alert_at": null,
+                "message": null,
+                "tags": [
+                    "ops",
+                    "infra"
+                ],
+                "uptime": 66.67,
+                "p95_latency_ms": 300,
+                "muted": false,
+                "meta": null
+            },
+            {
+                "key": "db",
+                "name": "Closure Check",
+                "status": "failed",
+                "last_alert_at": "2026-10-02T07:55:00+00:00",
+                "message": "Connection refused",
+                "tags": [
+                    "db"
+                ],
+                "uptime": 50,
+                "p95_latency_ms": 50,
+                "muted": true,
+                "meta": {
+                    "exception": "RuntimeException",
+                    "muted": true
+                }
+            },
+            {
+                "key": "disk",
+                "name": "Disk space",
+                "status": "ok",
+                "last_alert_at": null,
+                "message": null,
+                "tags": [
+                    "infra"
+                ],
+                "uptime": null,
+                "p95_latency_ms": null,
+                "muted": false,
+                "meta": null
+            }
+        ]
+    },
+    "report_infra_keys": [
+        "disk",
+        "disk"
+    ],
+    "status": "failed",
+    "endpoint": {
+        "plain": {
+            "status": 503,
+            "body": {
+                "status": "failed",
+                "checks": [
+                    {
+                        "key": "disk",
+                        "name": "Disk space",
+                        "status": "ok",
+                        "uptime": 66.67,
+                        "p95_latency_ms": 300
+                    },
+                    {
+                        "key": "db",
+                        "name": "Closure Check",
+                        "status": "failed",
+                        "uptime": 50,
+                        "p95_latency_ms": 50
+                    },
+                    {
+                        "key": "disk",
+                        "name": "Disk space",
+                        "status": "ok",
+                        "uptime": null,
+                        "p95_latency_ms": null
+                    }
+                ]
+            }
+        },
+        "details": {
+            "status": 503,
+            "body": {
+                "status": "failed",
+                "checks": [
+                    {
+                        "key": "disk",
+                        "name": "Disk space",
+                        "status": "ok",
+                        "last_alert_at": null,
+                        "message": null,
+                        "tags": [
+                            "ops",
+                            "infra"
+                        ],
+                        "uptime": 66.67,
+                        "p95_latency_ms": 300,
+                        "muted": false
+                    },
+                    {
+                        "key": "db",
+                        "name": "Closure Check",
+                        "status": "failed",
+                        "last_alert_at": "2026-10-02T07:55:00+00:00",
+                        "message": "Connection refused",
+                        "tags": [
+                            "db"
+                        ],
+                        "uptime": 50,
+                        "p95_latency_ms": 50,
+                        "muted": true
+                    },
+                    {
+                        "key": "disk",
+                        "name": "Disk space",
+                        "status": "ok",
+                        "last_alert_at": null,
+                        "message": null,
+                        "tags": [
+                            "infra"
+                        ],
+                        "uptime": null,
+                        "p95_latency_ms": null,
+                        "muted": false
+                    }
+                ]
+            }
+        },
+        "tag_infra": {
+            "status": 200,
+            "body": {
+                "status": "ok",
+                "checks": [
+                    {
+                        "key": "disk",
+                        "name": "Disk space",
+                        "status": "ok",
+                        "last_alert_at": null,
+                        "message": null,
+                        "tags": [
+                            "ops",
+                            "infra"
+                        ],
+                        "uptime": 66.67,
+                        "p95_latency_ms": 300,
+                        "muted": false
+                    },
+                    {
+                        "key": "disk",
+                        "name": "Disk space",
+                        "status": "ok",
+                        "last_alert_at": null,
+                        "message": null,
+                        "tags": [
+                            "infra"
+                        ],
+                        "uptime": null,
+                        "p95_latency_ms": null,
+                        "muted": false
+                    }
+                ]
+            }
+        }
+    },
+    "scheduled_row": {
+        "health_check": "disk",
+        "frequency": "*/5 * * * *",
+        "max_attempts": 3,
+        "decay_minutes": 10,
+        "tags": [
+            "ops",
+            "infra"
+        ],
+        "meta": {
+            "service": "api",
+            "fail_after": 2,
+            "recover_after": 3,
+            "timeout": 30,
+            "notify_via": [
+                "mail"
+            ],
+            "notify_via_levels": {
+                "3": [
+                    "slack"
+                ]
+            },
+            "escalation": {
+                "1": "owner",
+                "3": "team"
+            }
+        },
+        "identity_hash": null
+    },
+    "stored_message": {
+        "long": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...",
+        "empty": null,
+        "short": "Slow"
+    },
+    "notification": {
+        "array": {
+            "check": "db",
+            "name": "Closure Check",
+            "message": "Connection refused"
+        },
+        "via": [
+            "mail",
+            "database"
+        ],
+        "subject": "Health check failed: Closure Check",
+        "lines": [
+            "The health check \"Closure Check\" has failed.",
+            "Connection refused"
+        ]
+    }
+}

@@ -1,0 +1,126 @@
+{
+    "silences": [
+        {
+            "key": "db",
+            "type": null,
+            "id": null,
+            "hash": "b778c7c1cb9f68eb5f51cbb5fe2289839d273ce1ee74f19382c6ba1dbe3b23dc"
+        },
+        {
+            "key": "db",
+            "type": "team",
+            "id": 5,
+            "hash": "bfe2d14fa5c9ae44dac4ee8cda1be413e85fd7e09711f59f51ff47a8ad87dd32"
+        },
+        {
+            "key": "db",
+            "type": "team",
+            "id": "5",
+            "hash": "bfe2d14fa5c9ae44dac4ee8cda1be413e85fd7e09711f59f51ff47a8ad87dd32"
+        },
+        {
+            "key": "*",
+            "type": "App\\Models\\User",
+            "id": 42,
+            "hash": "69746178ed2f6d4c519988e1921db541637cbaa64cd1296a8282ecc4706d47eb"
+        },
+        {
+            "key": "čaj/☕ \"x\"",
+            "type": null,
+            "id": null,
+            "hash": "5836c299ef80898f54caf2c32d02892b87317a52d772fe8b0d850d86d7805449"
+        }
+    ],
+    "schedules": [
+        {
+            "type": "team",
+            "id": 5,
+            "check": "http_ping",
+            "unique_by": [],
+            "meta": [],
+            "discriminators": [],
+            "hash": "72bbd33996c4bd76624f0cbf5357a01fa50021d30f3478671b04616dee3cd448"
+        },
+        {
+            "type": "team",
+            "id": "5",
+            "check": "error_rate",
+            "unique_by": [
+                "service"
+            ],
+            "meta": {
+                "service": "api"
+            },
+            "discriminators": {
+                "service": "api"
+            },
+            "hash": "0e8cbafef21dde9527b3fc487dfdb0a35dee4afd97bcf1bd2edf698e77c02b2e"
+        },
+        {
+            "type": "server",
+            "id": 7,
+            "check": "error_rate",
+            "unique_by": [
+                "c",
+                "a",
+                "b"
+            ],
+            "meta": {
+                "a": true,
+                "b": 7,
+                "d": "ignored"
+            },
+            "discriminators": {
+                "a": "true",
+                "b": "7",
+                "c": null
+            },
+            "hash": "0d8edb2503938c51a6350256d850d2852537568be3937b16153a46233741a871"
+        },
+        {
+            "type": "server",
+            "id": 7,
+            "check": "error_rate",
+            "unique_by": [
+                "flag"
+            ],
+            "meta": {
+                "flag": false
+            },
+            "discriminators": {
+                "flag": "false"
+            },
+            "hash": "2a1cb4c365ff9aa23ddd7aa2d3bff237cb308d8c27bfdb908ef8a019c22a5de7"
+        },
+        {
+            "type": "server",
+            "id": 7,
+            "check": "error_rate",
+            "unique_by": [
+                "ratio"
+            ],
+            "meta": {
+                "ratio": 1.5
+            },
+            "discriminators": {
+                "ratio": "1.5"
+            },
+            "hash": "80c14efba090bc7d5e3002534a0608e8cd693256351f76131e45dcec02c14f0f"
+        },
+        {
+            "type": "App\\Models\\User",
+            "id": 1,
+            "check": "čaj",
+            "unique_by": [
+                "name"
+            ],
+            "meta": {
+                "name": "Ján/☕"
+            },
+            "discriminators": {
+                "name": "Ján/☕"
+            },
+            "hash": "e23af13ecf8f01d711049517ea08cf6c69a8954932849970f7559cf525f8315e"
+        }
+    ]
+}
