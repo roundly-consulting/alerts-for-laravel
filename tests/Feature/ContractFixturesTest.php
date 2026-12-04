@@ -38,6 +38,33 @@ function alertsContract(string $name, string $actual): void
     expect($actual)->toBe((string) file_get_contents($path), "contract fixture [{$name}]");
 }
 
+/**
+ * Compares a fixture by content with object keys sorted: PostgreSQL and MySQL store a JSON
+ * column with their own key order, so only SQLite reproduces the fixture byte for byte.
+ */
+function alertsContractUnordered(string $name, string $actual): void
+{
+    $path = __DIR__.'/../Fixtures/contract/'.$name;
+
+    expect(alertsSortKeys(json_decode($actual, true, flags: JSON_THROW_ON_ERROR)))
+        ->toBe(alertsSortKeys(json_decode((string) file_get_contents($path), true, flags: JSON_THROW_ON_ERROR)), "contract fixture [{$name}]");
+}
+
+function alertsSortKeys(mixed $value): mixed
+{
+    if (! is_array($value)) {
+        return $value;
+    }
+
+    $value = array_map(alertsSortKeys(...), $value);
+
+    if (! array_is_list($value)) {
+        ksort($value, SORT_STRING);
+    }
+
+    return $value;
+}
+
 /** @param array<mixed> $value */
 function alertsContractJson(array $value): string
 {
@@ -276,7 +303,9 @@ it('matches the wire contract fixture', function (): void {
 
         $disk->refresh();
 
-        alertsContract('wire.json', alertsContractJson([
+        $compare = DB::connection()->getDriverName() === 'sqlite' ? alertsContract(...) : alertsContractUnordered(...);
+
+        $compare('wire.json', alertsContractJson([
             'report' => Health::report()->toArray(),
             'report_infra_keys' => array_map(
                 static fn (array $check): string => $check['key'],
