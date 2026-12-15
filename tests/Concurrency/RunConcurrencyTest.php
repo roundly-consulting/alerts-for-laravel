@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Notification;
 use RoundlyConsulting\Alerts\Actions\RunHealthCheckAction;
+use RoundlyConsulting\Alerts\Actions\UnscheduleHealthCheckAction;
 use RoundlyConsulting\Alerts\Events\HealthCheckEscalated;
 use RoundlyConsulting\Alerts\Facades\Health;
 use RoundlyConsulting\Alerts\Support\AlertModel;
@@ -262,3 +264,20 @@ it('opens a new alert past one deleted or resolved outside the pipeline', functi
     expect(AlertModel::query()->whereNull('recovered_at')->count())->toBe(1)
         ->and(AlertModel::query()->whereNull('recovered_at')->sole()->is($first))->toBeFalse();
 })->with(['deleted', 'resolved']);
+
+it('opens no alert on a row unmonitored while its run was in flight', function (): void {
+    Notification::fake();
+    ExampleHealthCheck::$ok = false;
+    $this->monitor->update(['meta' => []]);
+
+    $id = (int) $this->monitor->getKey();
+
+    // The worker loaded the row before the unmonitor trashed it (and closed its alerts).
+    $worker = HealthCheckModel::query()->findOrFail($id);
+    app(UnscheduleHealthCheckAction::class)->execute($this->team, HealthCheckModel::query()->findOrFail($id));
+
+    app(RunHealthCheckAction::class)->execute($worker);
+
+    expect(AlertModel::query()->count())->toBe(0);
+    Notification::assertNothingSent();
+});

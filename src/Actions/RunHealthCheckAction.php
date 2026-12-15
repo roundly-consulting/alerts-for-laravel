@@ -64,6 +64,12 @@ final readonly class RunHealthCheckAction
 
         $this->updateCounters($healthCheck, $result);
 
+        // A row unmonitored while this run was in flight: its alerts were closed with it,
+        // so this run must not open (or notify about) a new one.
+        if ($healthCheck->trashed()) {
+            return $result;
+        }
+
         $muted = $this->isMuted($healthCheck, $check);
 
         if ($result->isOk) {
