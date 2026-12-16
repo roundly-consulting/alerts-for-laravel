@@ -6,6 +6,8 @@ All notable changes to `alerts-for-laravel` are documented in this file. The for
 
 ## Unreleased
 
+## 2.0.1 - 2026-12-16
+
 ### Fixed
 
 - A run that overlaps an unmonitor of its row no longer opens (and notifies about) a new alert on
